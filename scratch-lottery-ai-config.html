@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>刮彩票游戏开发计划（供AI使用）</title>
+    <link href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            color: #1f2933;
+        }
+        .plan-container {
+            max-width: 1100px;
+        }
+        .plan-card {
+            background-color: #ffffff;
+            border-radius: 16px;
+            box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+            padding: 2.5rem;
+        }
+        .plan-card h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+        }
+        .section-title {
+            margin-top: 2.5rem;
+            margin-bottom: 1.25rem;
+            font-weight: 700;
+        }
+        .subsection-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-top: 1.75rem;
+            margin-bottom: 0.75rem;
+        }
+        .toc {
+            background-color: #f1f5f9;
+            border-radius: 12px;
+            padding: 1.75rem;
+        }
+        .toc a {
+            color: #0d6efd;
+            text-decoration: none;
+        }
+        .toc a:hover {
+            text-decoration: underline;
+        }
+        pre {
+            background-color: #0f172a;
+            color: #e2e8f0;
+            border-radius: 12px;
+            padding: 1.5rem;
+            overflow-x: auto;
+        }
+        code {
+            color: inherit;
+        }
+        .badge-section {
+            font-size: 0.75rem;
+            letter-spacing: 0.08em;
+            font-weight: 600;
+            color: #2563eb;
+            text-transform: uppercase;
+        }
+        .back-link {
+            text-decoration: none;
+        }
+        .table thead th {
+            background-color: #f8fafc;
+        }
+        @media (max-width: 576px) {
+            .plan-card {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container plan-container py-4 py-lg-5">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4">
+            <div class="mb-3 mb-md-0">
+                <span class="badge bg-primary-subtle text-primary-emphasis badge-section">Product Planning</span>
+                <h1 class="mt-2 mb-1">刮彩票游戏开发计划（供AI使用）</h1>
+                <p class="text-muted mb-0">面向产品、研发、AI生成器、测试与运营团队的统一实现指引</p>
+            </div>
+            <a class="btn btn-outline-secondary back-link" href="index.html">返回Excel映射工具</a>
+        </div>
+        <article class="plan-card">
+            <p class="text-secondary">目标读者：产品经理、开发工程师、AI 生成器/辅助工具、测试与运营团队。</p>
+            <p class="text-secondary">目的：基于用户需求，生成一份可直接交付给开发团队与 AI 生成器使用的详细实现与配置说明。</p>
+
+            <nav class="toc mb-5">
+                <h2 class="h5 text-secondary text-uppercase mb-3">快速导航</h2>
+                <ol class="mb-0 ps-3">
+                    <li class="mb-2"><a href="#section-1">一、项目概述</a></li>
+                    <li class="mb-2">
+                        <a href="#section-2">二、核心功能与需求</a>
+                        <ul class="mt-2 ps-3">
+                            <li><a href="#section-2-1">2.1 可配置的彩票种类（TicketType）</a></li>
+                            <li><a href="#section-2-2">2.2 游戏货币与目标</a></li>
+                            <li><a href="#section-2-3">2.3 场景与交互</a></li>
+                            <li><a href="#section-2-4">2.4 刮开流程</a></li>
+                            <li><a href="#section-2-5">2.5 奇遇事件系统</a></li>
+                            <li><a href="#section-2-6">2.6 中奖率与概率配置</a></li>
+                            <li><a href="#section-2-7">2.7 日志、统计、反作弊</a></li>
+                        </ul>
+                    </li>
+                    <li class="mb-2">
+                        <a href="#section-3">三、系统架构建议</a>
+                        <ul class="mt-2 ps-3">
+                            <li><a href="#section-3-1">3.1 推荐技术栈（可替换）</a></li>
+                            <li><a href="#section-3-2">3.2 数据表（建议）</a></li>
+                        </ul>
+                    </li>
+                    <li class="mb-2">
+                        <a href="#section-4">四、概率与返奖计算</a>
+                        <ul class="mt-2 ps-3">
+                            <li><a href="#section-4-1">4.1 概念</a></li>
+                            <li><a href="#section-4-2">4.2 给定 RTP 生成概率的步骤</a></li>
+                            <li><a href="#section-4-3">4.3 示例：快速计算</a></li>
+                        </ul>
+                    </li>
+                    <li class="mb-2">
+                        <a href="#section-5">五、前端交互与 UI 细化</a>
+                        <ul class="mt-2 ps-3">
+                            <li><a href="#section-5-1">5.1 场景布局</a></li>
+                            <li><a href="#section-5-2">5.2 刮开实现建议</a></li>
+                            <li><a href="#section-5-3">5.3 体验细节</a></li>
+                        </ul>
+                    </li>
+                    <li class="mb-2">
+                        <a href="#section-6">六、AI 自动化/配置接口（供 AI 使用）</a>
+                        <ul class="mt-2 ps-3">
+                            <li><a href="#section-6-1">6.1 管理接口（管理员）</a></li>
+                            <li><a href="#section-6-2">6.2 游戏运行时接口</a></li>
+                        </ul>
+                    </li>
+                    <li class="mb-2">
+                        <a href="#section-7">七、测试、合规与部署</a>
+                        <ul class="mt-2 ps-3">
+                            <li><a href="#section-7-1">7.1 测试</a></li>
+                            <li><a href="#section-7-2">7.2 合规与法律</a></li>
+                            <li><a href="#section-7-3">7.3 部署注意</a></li>
+                        </ul>
+                    </li>
+                    <li class="mb-2"><a href="#section-8">八、运营与监控</a></li>
+                    <li class="mb-2"><a href="#section-9">九、交付物与验收标准</a></li>
+                    <li class="mb-2"><a href="#section-10">十、后续扩展建议</a></li>
+                    <li><a href="#section-appendix">附：示例配置（JSON 片段）</a></li>
+                </ol>
+            </nav>
+
+            <section id="section-1" class="mb-5">
+                <h2 class="section-title">一、项目概述</h2>
+                <p>开发一款基于单机的“刮刮乐”休闲游戏。玩家以 <strong>可配置的初始金额</strong> 开始，在店铺场景内通过购买并刮开彩票挑战达到 <strong>目标金额</strong>，或在余额降至 0 时结束游戏。彩票种类、奖池配置与中奖概率均需可配置；购票后生成唯一编码及二维码信息；刮开前可能触发奇遇事件；游戏需提供交互式刮刮效果、工具选择、一键刮开、中奖结算、日志与反作弊机制。</p>
+            </section>
+
+            <section id="section-2" class="mb-5">
+                <h2 class="section-title">二、核心功能与需求</h2>
+                <div id="section-2-1" class="mb-4">
+                    <h3 class="subsection-title">2.1 可配置的彩票种类（TicketType）</h3>
+                    <p>每种彩票类型需要可配置以下核心属性：</p>
+                    <ul>
+                        <li>基础字段：名称（name）、面值（price）、票面数量上限、最大中奖金额（maxPrize）。</li>
+                        <li>奖级设置：多个中奖档位及对应赔率、总返奖率（RTP，需可配置）。</li>
+                        <li>展示信息：票面图片资源、说明文本、多语言文案。</li>
+                    </ul>
+                    <p>系统在购票阶段需自动生成：</p>
+                    <ul>
+                        <li>唯一彩票编码（<code>ticket_code</code>）。</li>
+                        <li>票实例 ID 与对应二维码（可包含兑奖链接或票据信息）。</li>
+                    </ul>
+                </div>
+                <div id="section-2-2" class="mb-4">
+                    <h3 class="subsection-title">2.2 游戏货币与目标</h3>
+                    <ul>
+                        <li>初始金额（<code>initialBalance</code>）可配置，例如 1000。</li>
+                        <li>目标金额（<code>targetBalance</code>）可配置，例如 5000。</li>
+                        <li>统计指标：记录玩家本局刮彩票次数、最高余额、历史最高余额排行榜。</li>
+                        <li>游戏结束条件：余额 &gt;= 目标金额时胜利；余额 = 0 时失败。</li>
+                    </ul>
+                </div>
+                <div id="section-2-3" class="mb-4">
+                    <h3 class="subsection-title">2.3 场景与交互</h3>
+                    <ul>
+                        <li>场景元素：店铺背景、桌子、彩票陈列区（可拖拽或点击选择）、玩家头像与信息面板。</li>
+                        <li>交互方式：鼠标或触摸选择彩票、切换刮刮工具；支付面值后生成票实例并允许刮开。</li>
+                    </ul>
+                </div>
+                <div id="section-2-4" class="mb-4">
+                    <h3 class="subsection-title">2.4 刮开流程</h3>
+                    <ul>
+                        <li>支付环节：玩家确认购买后扣除面值金额。</li>
+                        <li>刮开方式：手动刮（鼠标/触摸擦除蒙版）与一键刮开两种模式。</li>
+                        <li>结果判定：刮开后自动触发中奖判定并展示结果动画。</li>
+                        <li>结算：中奖金额实时加入玩家余额，并写入事务日志。</li>
+                    </ul>
+                </div>
+                <div id="section-2-5" class="mb-4">
+                    <h3 class="subsection-title">2.5 奇遇事件系统</h3>
+                    <p>刮开前存在配置化的随机事件触发机制，并提供玩家选择：</p>
+                    <ul>
+                        <li>示例事件：“花 n 倍价格购买面值为 x 的彩票，若中奖翻 m 倍”。</li>
+                        <li>示例事件：“支付小额费用以提升本次刮开的命中概率”。</li>
+                        <li>示例事件：“免费获得一张低面值的彩票，但下一次购买成本增加”。</li>
+                    </ul>
+                    <p>每个事件需配置触发概率、影响系数、可选分支、多语言文案与图像资源。</p>
+                </div>
+                <div id="section-2-6" class="mb-4">
+                    <h3 class="subsection-title">2.6 中奖率与概率配置</h3>
+                    <ul>
+                        <li>参考现实刮刮乐，默认返奖率区间建议为 60%—80%，实际数值需由产品或法务确认。</li>
+                        <li>提供工具：根据目标 RTP 与奖级分布自动计算各奖级的概率分布。</li>
+                    </ul>
+                </div>
+                <div id="section-2-7" class="mb-0">
+                    <h3 class="subsection-title">2.7 日志、统计、反作弊</h3>
+                    <ul>
+                        <li>记录玩家行为日志：购票时间、票种、票 ID、结果、IP/设备指纹（需符合隐私规范）。</li>
+                        <li>监控异常模式：短时间高频购买、高命中率、同设备异常中奖等，触发人工复核。</li>
+                        <li>若为网络版，需要后端 RNG 与票据签名机制保证不可篡改。</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-3" class="mb-5">
+                <h2 class="section-title">三、系统架构建议</h2>
+                <div id="section-3-1" class="mb-4">
+                    <h3 class="subsection-title">3.1 推荐技术栈（可替换）</h3>
+                    <ul>
+                        <li>前端：React + TypeScript（或 Vue），Canvas/WebGL 实现刮刮动画，兼容触摸与鼠标。</li>
+                        <li>后端：Node.js（Express / Nest）或 Go，负责会话管理、票据生成、RNG、结算与日志。</li>
+                        <li>数据库：PostgreSQL（关系数据）+ Redis（缓存/会话）。</li>
+                        <li>安全：服务器端安全 RNG（crypto），票据签名；前端仅展示数据。</li>
+                        <li>部署：容器化（Docker）、日志集中（ELK / Prometheus + Grafana）、CDN 分发图片资源。</li>
+                    </ul>
+                </div>
+                <div id="section-3-2" class="mb-0">
+                    <h3 class="subsection-title">3.2 数据表（建议）</h3>
+                    <div class="table-responsive">
+                        <table class="table table-striped align-middle">
+                            <thead>
+                                <tr>
+                                    <th scope="col">数据表</th>
+                                    <th scope="col">核心字段</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>ticket_types</code></td>
+                                    <td>id, name, face_value, max_prize, rtp_target, prize_tiers (JSON), media_refs</td>
+                                </tr>
+                                <tr>
+                                    <td><code>tickets</code></td>
+                                    <td>id, ticket_type_id, ticket_code, qr_code, created_at, seed, signature, assigned_to, status</td>
+                                </tr>
+                                <tr>
+                                    <td><code>game_sessions</code></td>
+                                    <td>id, player_id, start_balance, current_balance, target_balance, created_at, finished_at, result</td>
+                                </tr>
+                                <tr>
+                                    <td><code>transactions</code></td>
+                                    <td>id, session_id, ticket_id, amount_change, type (purchase/win/expense), timestamp</td>
+                                </tr>
+                                <tr>
+                                    <td><code>events</code></td>
+                                    <td>id, session_id, event_type, payload (JSON), chosen_option</td>
+                                </tr>
+                                <tr>
+                                    <td><code>audit_logs</code></td>
+                                    <td>id, actor, action, details, timestamp</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-4" class="mb-5">
+                <h2 class="section-title">四、概率与返奖计算（供 AI 自动化配置使用）</h2>
+                <div id="section-4-1" class="mb-4">
+                    <h3 class="subsection-title">4.1 概念</h3>
+                    <ul>
+                        <li>面值（P）：玩家支付金额。</li>
+                        <li>奖级集合：每个奖级 <em>i</em> 对应奖金金额 <em>A<sub>i</sub></em> 与数量上限或概率 <em>p<sub>i</sub></em>。</li>
+                        <li>返奖率（RTP）：总发放奖金期望 / 总售卖金额。</li>
+                    </ul>
+                </div>
+                <div id="section-4-2" class="mb-4">
+                    <h3 class="subsection-title">4.2 给定 RTP 生成概率的基本步骤</h3>
+                    <ol>
+                        <li>确定票样本规模（N，例如 100,000 张）或直接以概率计算。</li>
+                        <li>对每个奖级指定奖金金额及目标发放金额占比，计算期望中奖次数 <em>E<sub>i</sub></em> = （目标发放金额 × 占比）/ <em>A<sub>i</sub></em>。</li>
+                        <li>计算概率 <em>p<sub>i</sub></em> = <em>E<sub>i</sub></em> / N（若按样本规模计算）。</li>
+                    </ol>
+                </div>
+                <div id="section-4-3" class="mb-0">
+                    <h3 class="subsection-title">4.3 示例：快速计算</h3>
+                    <p>假设面值 P=10，目标 RTP=0.7（70%），票样本 N=100,000：</p>
+                    <ul>
+                        <li>总售卖金额 = N × P = 1,000,000，目标发放奖金 = 700,000。</li>
+                        <li>设奖级：一等奖 10,000 元（占总发放 10% → 70,000），二等奖 1,000 元（占 20% → 140,000），三等奖 50 元（占 70% → 490,000）。</li>
+                        <li>对应期望中奖次数：E1 = 7，E2 = 140，E3 = 9,800；概率为 p1 = 0.00007，p2 = 0.0014，p3 = 0.098；未中奖概率 = 1 − Σp<sub>i</sub>。</li>
+                    </ul>
+                    <div class="alert alert-warning" role="alert">
+                        <strong>注意：</strong> 实际运营中通常采用“按批次预先生成票池并打乱”的方式来严格控制奖级数量与返奖率，便于审计与监管，而非实时按概率发放。
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-5" class="mb-5">
+                <h2 class="section-title">五、前端交互与 UI 细化</h2>
+                <div id="section-5-1" class="mb-4">
+                    <h3 class="subsection-title">5.1 场景布局</h3>
+                    <ul>
+                        <li>顶部：玩家信息栏（当前余额、目标余额、进度）。</li>
+                        <li>中央：桌面区域摆放彩票卡片（支持滚动或分页）。</li>
+                        <li>侧边/弹窗：展示彩票详情（图片、说明、中奖概率、购买按钮）。</li>
+                        <li>底部：工具栏（刮刮工具选择、一键刮、奇遇事件、日志/历史按钮）。</li>
+                    </ul>
+                </div>
+                <div id="section-5-2" class="mb-4">
+                    <h3 class="subsection-title">5.2 刮开实现建议</h3>
+                    <ul>
+                        <li>使用 Canvas 蒙版技术：灰色遮罩图层覆盖票面，通过鼠标/触摸擦除蒙版实现刮开效果。</li>
+                        <li>记录刮开覆盖比例，达到阈值自动揭晓或提示。</li>
+                        <li>提供“一键刮”按钮，播放快速揭晓动画并展示结果。</li>
+                    </ul>
+                </div>
+                <div id="section-5-3" class="mb-0">
+                    <h3 class="subsection-title">5.3 体验细节</h3>
+                    <ul>
+                        <li>购买确认动效与音效（可配置开关）。</li>
+                        <li>中奖特效：金币飞入余额、光效等；未中奖则淡出提示。</li>
+                        <li>奇遇事件以模态弹窗形式展示风险/收益说明与操作选项。</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-6" class="mb-5">
+                <h2 class="section-title">六、AI 自动化/配置接口（供 AI 使用）</h2>
+                <div id="section-6-1" class="mb-4">
+                    <h3 class="subsection-title">6.1 管理接口（仅管理员）</h3>
+                    <ul>
+                        <li><code>POST /api/admin/ticket-type</code>：创建/更新彩票种类（含奖级、RTP）。</li>
+                        <li><code>POST /api/admin/generate-pool</code>：按彩票类型生成 N 张票并返回票池 ID，用于离线控制奖项分布。</li>
+                        <li><code>GET /api/admin/pool-status</code>：查询票池剩余奖项分布与状态。</li>
+                    </ul>
+                </div>
+                <div id="section-6-2" class="mb-0">
+                    <h3 class="subsection-title">6.2 游戏运行时接口</h3>
+                    <ul>
+                        <li><code>POST /api/game/start-session</code>：启动游戏会话，初始化余额和目标。</li>
+                        <li><code>POST /api/game/purchase</code>：购买彩票，返回 <code>ticket_id</code>、<code>ticket_code</code>、<code>qr_code</code>、seed、signature。</li>
+                        <li><code>POST /api/game/scratch</code>：提交刮开完成事件，返回 <code>isWin</code>、<code>prizeAmount</code>、<code>newBalance</code> 等结算信息。</li>
+                        <li><code>POST /api/game/event-choice</code>：提交奇遇事件的玩家选择，返回更新后的会话数据。</li>
+                    </ul>
+                    <p class="mb-0">所有接口应返回安全校验信息，关键结算必须在后端完成并进行签名验证。</p>
+                </div>
+            </section>
+
+            <section id="section-7" class="mb-5">
+                <h2 class="section-title">七、测试、合规与部署</h2>
+                <div id="section-7-1" class="mb-4">
+                    <h3 class="subsection-title">7.1 测试</h3>
+                    <ul>
+                        <li>单元测试：覆盖 RNG、结算逻辑、事务回滚、事件触发。</li>
+                        <li>集成测试：贯穿前端购买-刮开-结算全流程。</li>
+                        <li>性能测试：模拟高并发购票与结算场景（若支持联网）。</li>
+                        <li>A/B 测试：不同 RTP、奇遇事件概率对留存与付费的影响。</li>
+                    </ul>
+                </div>
+                <div id="section-7-2" class="mb-4">
+                    <h3 class="subsection-title">7.2 合规与法律</h3>
+                    <ul>
+                        <li>涉及真实货币或兑奖需遵循当地博彩/抽奖法律与年龄限制，可能需要牌照或备案。</li>
+                        <li>隐私合规：日志采集须符合 GDPR/CCPA 等法规，避免过度收集个人信息。</li>
+                    </ul>
+                </div>
+                <div id="section-7-3" class="mb-0">
+                    <h3 class="subsection-title">7.3 部署注意</h3>
+                    <ul>
+                        <li>全站启用 HTTPS 及重要操作校验。</li>
+                        <li>RNG 服务器与票据签名服务器需加强安全与隔离。</li>
+                        <li>日志集中与监控告警体系：ELK、Prometheus + Grafana 等。</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="section-8" class="mb-5">
+                <h2 class="section-title">八、运营与监控</h2>
+                <ul>
+                    <li>监控指标：日活、付费转化、平均单次购买金额、RTP 达成率、异常中奖告警。</li>
+                    <li>运营活动：节日活动、限量彩票、促销（买二送一）、限时奇遇事件等。</li>
+                </ul>
+            </section>
+
+            <section id="section-9" class="mb-5">
+                <h2 class="section-title">九、交付物与验收标准</h2>
+                <p>交付物：</p>
+                <ul>
+                    <li>功能完整的前端页面（手动刮、一键刮、工具选择、奇遇弹窗）。</li>
+                    <li>后端 API 文档与实现（参考第六节）。</li>
+                    <li>管理后台：配置彩票种类、调整 RTP、生成票池、查看日志。</li>
+                    <li>自动化测试套件与性能测试报告。</li>
+                    <li>运维与监控告警配置。</li>
+                </ul>
+                <p>验收标准：</p>
+                <ol>
+                    <li>彩票种类可在管理后台创建并正确生效。</li>
+                    <li>前端购买—刮开—结算流程与后端结算结果一致，交易无丢失。</li>
+                    <li>模拟 N 张票时的实际返奖率与目标值误差在可接受范围内（由产品定义）。</li>
+                </ol>
+            </section>
+
+            <section id="section-10" class="mb-5">
+                <h2 class="section-title">十、后续扩展建议</h2>
+                <ul>
+                    <li>用户账户与登录体系，记录历史战绩与成就。</li>
+                    <li>多人店铺社交：排行榜、分享中奖瞬间。</li>
+                    <li>虚拟道具系统：可购买提升中奖概率的道具。</li>
+                    <li>支持真实兑奖流程（若合规）与线下核销二维码。</li>
+                </ul>
+            </section>
+
+            <section id="section-appendix" class="mb-0">
+                <h2 class="section-title">附：示例配置（JSON 片段）</h2>
+                <pre><code>{
+  "ticketTypes": [
+    {
+      "name": "幸运10元",
+      "face_value": 10,
+      "rtp_target": 0.7,
+      "prize_tiers": [
+        {"amount": 10000, "share": 0.10},
+        {"amount": 1000, "share": 0.20},
+        {"amount": 50, "share": 0.70}
+      ]
+    }
+  ],
+  "game": {
+    "initialBalance": 1000,
+    "targetBalance": 5000,
+    "maxSimulatePoolSize": 100000
+  }
+}</code></pre>
+            </section>
+        </article>
+    </div>
+    <script src="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

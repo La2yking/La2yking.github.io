@@ -107,6 +107,11 @@
 <body>
     <div class="app-container">
         <h1 class="app-title text-center">邱大王专用Excel数据映射工具</h1>
+        <div class="d-flex justify-content-end mb-3">
+            <a class="btn btn-outline-primary btn-sm" href="scratch-lottery-ai-config.html" target="_blank" rel="noopener">
+                刮彩票游戏开发计划
+            </a>
+        </div>
         
         <!-- 步骤1: 文件上传 -->
         <div id="step1" class="step-container active">
@@ -611,7 +616,7 @@
                                                 if (projectPart.indexOf('\n') > -1) {
                                                     value = projectPart.substring(0, projectPart.indexOf('\n')).trim();
                                                 } else if (projectPart.indexOf(' ') > -1) {
-    							    value = projectPart.substring(0, projectPart.indexOf(' ')).trim();
+                                    value = projectPart.substring(0, projectPart.indexOf(' ')).trim();
                                                 } else {
                                                     value = projectPart.trim();
                                                 }
